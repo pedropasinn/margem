@@ -67,6 +67,8 @@ export async function formulaSegura(tex: string, destacada: boolean, documento: 
     FORBID_ATTR: ['href', 'xlink:href', 'src', 'action', 'formaction', 'onclick', 'onload', 'onerror', 'onmouseover', 'onfocus'],
     RETURN_DOM_FRAGMENT: true,
   });
+  // `null` quando não sobra nada: quem chama mantém o LaTeX como texto.
+  if (!fragmento) throw new Error('Fórmula sem HTML seguro.');
   return documento.importNode(fragmento, true);
 }
 

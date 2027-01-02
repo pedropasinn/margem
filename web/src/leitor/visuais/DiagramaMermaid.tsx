@@ -50,7 +50,7 @@ export function svgSeguro(svg: string, documento: Document = document): SVGSVGEl
     FORBID_ATTR: ['href', 'xlink:href', 'onclick', 'onload', 'onerror', 'onmouseover'],
     RETURN_DOM_FRAGMENT: true,
   });
-  const raiz = fragmento.querySelector('svg');
+  const raiz = fragmento?.querySelector('svg');
   return raiz ? documento.importNode(raiz, true) : null;
 }
 
