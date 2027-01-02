@@ -6,6 +6,11 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 3
+    ignore:
+      # O typescript-eslint (até a 8.79) só aceita TypeScript < 6.1, e com o 7 o `npm ci` nem instala.
+      # Tirar quando ele aceitar.
+      - dependency-name: typescript
+        versions: ['>=6.1.0']
     groups:
       npm-menores:
         update-types: [minor, patch]
